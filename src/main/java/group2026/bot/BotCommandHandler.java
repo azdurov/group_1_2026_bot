@@ -7,7 +7,7 @@ import group2026.joke.JokeService;
 import group2026.meme.MemeResponse;
 import group2026.meme.MemeService;
 import group2026.openweather.OpenWeatherService;
-import group2026.recipe.RecipeResponse;
+import group2026.recipe.Recipe;
 import group2026.recipe.RecipeService;
 import group2026.reminder.ReminderService;
 import group2026.service.TelegramService;
@@ -159,9 +159,9 @@ public class BotCommandHandler implements SpringLongPollingBot {
 
     private void handleRecipeCommand(long chatId) {
         execute(chatId, () -> {
-            RecipeResponse recipe = recipeService.getDinnerRecipe();
+            Recipe recipe = recipeService.getRecipe();
 
-            telegramService.sendMessage(chatId, recipeService.formatRecipeMessage(recipe));
+            telegramService.sendMessageWithHTML(chatId, recipeService.formatRecipeMessage(recipe));
             telegramService.sendPhoto(chatId, recipe.imageUrl(), recipe.title());
         });
     }

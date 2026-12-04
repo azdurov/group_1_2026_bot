@@ -76,8 +76,8 @@ holiday:
 
 
 recipe:
-  api:
-    url: https://www.themealdb.com/api/json/v1/1/random.php
+  api-url: https://racion.app/api/recipes
+  image-base-url: https://racion.app
 
 
 cozylife:

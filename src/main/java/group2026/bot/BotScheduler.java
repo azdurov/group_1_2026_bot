@@ -1,7 +1,7 @@
 package group2026.bot;
 
 import group2026.openweather.OpenWeatherService;
-import group2026.recipe.RecipeResponse;
+import group2026.recipe.Recipe;
 import group2026.recipe.RecipeService;
 import group2026.reminder.ReminderScanService;
 import group2026.service.TelegramService;
@@ -55,8 +55,8 @@ public class BotScheduler {
     @Scheduled(cron = "${scheduler.recipe.cron}")
     public void sendRecipe() {
         execute("recipe", () -> {
-            RecipeResponse recipe = recipeService.getDinnerRecipe();
-            telegramService.sendScheduledMessage(recipeService.formatRecipeMessage(recipe));
+            Recipe recipe = recipeService.getRecipe();
+            telegramService.sendScheduledMessageWithHTML(recipeService.formatRecipeMessage(recipe));
             telegramService.sendScheduledPhoto(recipe.imageUrl(), recipe.title());
         });
     }

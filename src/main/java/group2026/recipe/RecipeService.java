@@ -11,7 +11,7 @@ public class RecipeService {
 
     private final RecipeClient recipeClient;
 
-    public RecipeResponse getDinnerRecipe() {
+    public Recipe getRecipe() {
         try {
             return recipeClient.getRandomRecipe()
                     .orElseThrow(() -> new RuntimeException("Recipe is empty"));
@@ -21,26 +21,27 @@ public class RecipeService {
         }
     }
 
-    public String formatRecipeMessage(RecipeResponse recipe) {
+    public String formatRecipeMessage(Recipe recipe) {
         if (recipe == null) {
             return "Не доступно";
         }
 
-        String instructions = recipe.instructions();
-        // Обрезаем инструкцию, если она слишком длинная
-        if (instructions.length() > 1000) {
-            instructions = instructions.substring(0, 1000) + "...";
-        }
+        StringBuilder sb = new StringBuilder();
+        sb
+                .append("🍽 ").append(recipe.title()).append("\n")
+                .append("⏱ ").append(recipe.timeLabel())
+                .append(" 🔥 ").append(recipe.kcalLabel()).append("\n");
 
-        return String.format(
-                "%s\n\n" +
-                        "🍽 %s\n" +
-                        "🌍 %s\n\n" +
-                        "📝 %s",
-                "Рецепт",
-                recipe.title(),
-                recipe.area(),
-                instructions
-        );
+        sb.append("<blockquote expandable>🛒 Ингредиенты:\n");
+        recipe.ingredients().forEach(i -> sb.append("• ").append(i).append("\n"));
+        sb.append("</blockquote>\n");
+
+        sb.append("<blockquote expandable>👨‍🍳 Приготовление\n");
+        for (int i = 0; i < recipe.steps().size(); i++) {
+            sb.append(i + 1).append(". ").append(recipe.steps().get(i)).append("\n");
+        }
+        sb.append("</blockquote>");
+
+        return sb.toString();
     }
 }
